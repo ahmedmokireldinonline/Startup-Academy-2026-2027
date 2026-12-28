@@ -1,4 +1,4 @@
-import { BookOpen, Database, Facebook, FileSpreadsheet, Github, Globe2, Gauge, Home, Languages, MessageCircle, Share2, UserPlus, Users } from "lucide-react";
+import { BookOpen, CreditCard, Database, Facebook, FileSpreadsheet, Github, Globe2, Gauge, Home, Languages, MessageCircle, Share2, UserPlus, Users } from "lucide-react";
 import { useState } from "react";
 
 const SITE_URL = "https://startup-academy-2026-2027.vercel.app";
@@ -19,7 +19,8 @@ export default function GlobalChrome() {
     { href: "/financial-model", icon: FileSpreadsheet, ar: "النموذج المالي", en: "Financial model" },
     { href: "/financial-analysis", icon: Gauge, ar: "التحليل المالي", en: "Analysis" },
     { href: "/databases", icon: Database, ar: "البيانات", en: "Data" },
-    { href: "/dashboard", icon: Users, ar: "الحساب", en: "Dashboard" },
+    { href: "/account", icon: Users, ar: "الحساب", en: "Account" },
+    { href: "/dashboard", icon: CreditCard, ar: "العضوية", en: "Membership" },
     { href: "/register", icon: UserPlus, ar: "التسجيل", en: "Register" },
   ];
   const toggleLanguage = () => { const next = isArabic ? "en" : "ar"; setLanguage(next); try { localStorage.setItem("startup-academy-language", next); } catch {} window.location.reload(); };
