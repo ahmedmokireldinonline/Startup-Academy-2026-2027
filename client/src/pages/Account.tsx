@@ -34,15 +34,15 @@ export default function Account() {
     type: "WebPage",
   });
 
-  const rows = saved
-    ? [
-        [isArabic ? "الاسم" : "Name", saved.name],
-        [isArabic ? "البريد الإلكتروني" : "Email", saved.email],
-        [isArabic ? "الهاتف" : "Phone", saved.phone],
-        [isArabic ? "مرحلة المشروع" : "Project stage", saved.stage],
-        [isArabic ? "الهدف الحالي" : "Current goal", saved.goal],
-      ].filter(([, v]) => Boolean(v)) as [string, string][]
-    : [];
+  const rows: { label: string; value: string }[] = [];
+  if (saved) {
+    const push = (label: string, value?: string) => { if (value) rows.push({ label, value }); };
+    push(isArabic ? "الاسم" : "Name", saved.name);
+    push(isArabic ? "البريد الإلكتروني" : "Email", saved.email);
+    push(isArabic ? "الهاتف" : "Phone", saved.phone);
+    push(isArabic ? "مرحلة المشروع" : "Project stage", saved.stage);
+    push(isArabic ? "الهدف الحالي" : "Current goal", saved.goal);
+  }
 
   return (
     <div className="standalone-page" dir={isArabic ? "rtl" : "ltr"}>
@@ -71,8 +71,8 @@ export default function Account() {
               <CheckCircle2 size={44} />
               <h2>{isArabic ? "تسجيلك محفوظ" : "Your registration is saved"}</h2>
               <ul className="account-list">
-                {rows.map(([label, value]) => (
-                  <li key={label}><span>{label}</span><strong>{value}</strong></li>
+                {rows.map((row) => (
+                  <li key={row.label}><span>{row.label}</span><strong>{row.value}</strong></li>
                 ))}
               </ul>
               <div className="contact-actions">
