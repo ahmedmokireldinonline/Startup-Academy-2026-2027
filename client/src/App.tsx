@@ -11,6 +11,7 @@ const Programs = lazy(() => import("./pages/Programs"));
 const Register = lazy(() => import("./pages/Register"));
 const Investors = lazy(() => import("./pages/Investors"));
 const UserDashboard = lazy(() => import("./pages/UserDashboard"));
+const Account = lazy(() => import("./pages/Account"));
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
 const About = lazy(() => import("./pages/About"));
 const AdminLogin = lazy(() => import("./pages/AdminLogin"));
@@ -40,6 +41,7 @@ function Router() {
       <Route path={"/terms"} component={() => <LegalPage kind="terms" />} />
       <Route path={"/data-policy"} component={() => <LegalPage kind="data" />} />
       <Route path={"/about"} component={About} />
+      <Route path={"/account"} component={Account} />
       <Route path={"/dashboard"} component={UserDashboard} />
       <Route path={"/admin/login"} component={AdminLogin} />
       <Route path={"/admin"} component={AdminDashboard} />
